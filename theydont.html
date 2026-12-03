@@ -3,22 +3,51 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>They Don't Really Care About Us</title>
+<title>Not Just Surviving</title>
 
 <style>
-body {
-    margin: 0;
-    background: #222;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    min-height: 100vh;
+body{
+    margin:0;
+    background:#000;
+    text-align:center;
+    font-family:Arial,sans-serif;
 }
 
-img {
-    width: 100%;
-    max-width: 600px;
-    height: auto;
+#pageImage{
+    width:100%;
+    max-width:900px;
+    display:block;
+    margin:auto;
+}
+
+.buttons{
+    display:flex;
+    justify-content:space-between;
+    max-width:900px;
+    margin:20px auto;
+    padding:0 15px 25px;
+}
+
+button{
+    background:#111;
+    color:#fff;
+    border:none;
+    padding:14px 28px;
+    border-radius:12px;
+    font-size:17px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:.3s;
+}
+
+button:hover{
+    background:#333;
+}
+
+button:disabled{
+    background:#666;
+    cursor:not-allowed;
+    opacity:.7;
 }
 </style>
 
@@ -38,6 +67,49 @@ img {
 const pages = [
 
 "Black and White Photo Collage Magazine Page A4 Documnet_20261129_130221_0000.png",
+
+];
+
+let currentPage = 0;
+
+const img = document.getElementById("pageImage");
+const prev = document.getElementById("prevBtn");
+const next = document.getElementById("nextBtn");
+
+function showPage(){
+
+img.src = pages[currentPage];
+
+prev.disabled = currentPage === 0;
+next.disabled = currentPage === pages.length - 1;
+
+}
+
+prev.onclick = function(){
+
+if(currentPage > 0){
+
+currentPage--;
+showPage();
+
+}
+
+}
+
+next.onclick = function(){
+
+if(currentPage < pages.length - 1){
+
+currentPage++;
+showPage();
+
+}
+
+}
+
+showPage();
+
+</script>
 
 </body>
 </html>
